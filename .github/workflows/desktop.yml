@@ -19,7 +19,9 @@ jobs:
             os: windows-2022
             arguments: --win --x64
           - name: macOS-Apple-Silicon
-            os: macos-15
+            # Package the ARM64 target on an available macOS host.
+            # The application has no architecture-specific native add-ons.
+            os: macos-15-intel
             arguments: --mac --arm64
           - name: macOS-Intel
             os: macos-15-intel
