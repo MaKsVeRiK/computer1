@@ -1,0 +1,22 @@
+{
+  "name": "paw-shift",
+  "version": "0.6.0",
+  "private": true,
+  "description": "PAW SHIFT — offline 3D cat racing for Windows and macOS",
+  "author": "MAXVER",
+  "license": "UNLICENSED",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "prepare:desktop": "node desktop/prepare.cjs",
+    "start": "node desktop/prepare.cjs && electron .",
+    "test": "node --test desktop/test/*.test.cjs",
+    "test:game": "node desktop/verify-game.cjs",
+    "build:win": "node desktop/prepare.cjs && electron-builder --config desktop/electron-builder.cjs --win --x64 --publish never",
+    "build:mac": "node desktop/prepare.cjs && electron-builder --config desktop/electron-builder.cjs --mac --x64 --arm64 --publish never",
+    "pack:win": "node desktop/prepare.cjs && electron-builder --config desktop/electron-builder.cjs --win dir --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  }
+}

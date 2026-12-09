@@ -1,0 +1,152 @@
+[
+  {
+    "map": 0,
+    "difficulty": 0,
+    "mean": 168.28,
+    "first": 160.3000000000022,
+    "last": 178.8000000000064,
+    "complete": true,
+    "previousMean": 236.55,
+    "improvementPercent": 28.9
+  },
+  {
+    "map": 0,
+    "difficulty": 1,
+    "mean": 163.66,
+    "first": 154.80000000000095,
+    "last": 173.9000000000053,
+    "complete": true,
+    "previousMean": 213.23,
+    "improvementPercent": 23.2
+  },
+  {
+    "map": 0,
+    "difficulty": 2,
+    "mean": 159.31,
+    "first": 151.35000000000016,
+    "last": 169.45000000000428,
+    "complete": true,
+    "previousMean": 197.91,
+    "improvementPercent": 19.5
+  },
+  {
+    "map": 1,
+    "difficulty": 0,
+    "mean": 218.32,
+    "first": 209.40000000001336,
+    "last": 230.85000000001824,
+    "complete": true,
+    "previousMean": 312.36,
+    "improvementPercent": 30.1
+  },
+  {
+    "map": 1,
+    "difficulty": 1,
+    "mean": 211.43,
+    "first": 200.45000000001133,
+    "last": 221.20000000001605,
+    "complete": true,
+    "previousMean": 281.41,
+    "improvementPercent": 24.9
+  },
+  {
+    "map": 1,
+    "difficulty": 2,
+    "mean": 206.37,
+    "first": 195.4500000000102,
+    "last": 219.85000000001574,
+    "complete": true,
+    "previousMean": 268.93,
+    "improvementPercent": 23.3
+  },
+  {
+    "map": 2,
+    "difficulty": 0,
+    "mean": 175.56,
+    "first": 167.45000000000383,
+    "last": 185.65000000000796,
+    "complete": true,
+    "previousMean": 245.83,
+    "improvementPercent": 28.6
+  },
+  {
+    "map": 2,
+    "difficulty": 1,
+    "mean": 170.3,
+    "first": 161.85000000000255,
+    "last": 180.40000000000677,
+    "complete": true,
+    "previousMean": 218.69,
+    "improvementPercent": 22.1
+  },
+  {
+    "map": 2,
+    "difficulty": 2,
+    "mean": 164.96,
+    "first": 157.00000000000145,
+    "last": 174.45000000000542,
+    "complete": true,
+    "previousMean": 205.37,
+    "improvementPercent": 19.7
+  },
+  {
+    "map": 3,
+    "difficulty": 0,
+    "mean": 203.04,
+    "first": 190.10000000000898,
+    "last": 216.550000000015,
+    "complete": true,
+    "previousMean": 279.93,
+    "improvementPercent": 27.5
+  },
+  {
+    "map": 3,
+    "difficulty": 1,
+    "mean": 198.91,
+    "first": 186.2000000000081,
+    "last": 210.8500000000137,
+    "complete": true,
+    "previousMean": 239.12,
+    "improvementPercent": 16.8
+  },
+  {
+    "map": 3,
+    "difficulty": 2,
+    "mean": 196.21,
+    "first": 185.05000000000783,
+    "last": 211.85000000001392,
+    "complete": true,
+    "previousMean": 217.43,
+    "improvementPercent": 9.8
+  },
+  {
+    "map": 4,
+    "difficulty": 0,
+    "mean": 181.49,
+    "first": 174.65000000000546,
+    "last": 189.25000000000878,
+    "complete": true,
+    "previousMean": 242.69,
+    "improvementPercent": 25.2
+  },
+  {
+    "map": 4,
+    "difficulty": 1,
+    "mean": 176.52,
+    "first": 169.40000000000427,
+    "last": 184.4500000000077,
+    "complete": true,
+    "previousMean": 221.65,
+    "improvementPercent": 20.4
+  },
+  {
+    "map": 4,
+    "difficulty": 2,
+    "mean": 170.47,
+    "first": 164.50000000000315,
+    "last": 180.1500000000067,
+    "complete": true,
+    "previousMean": 212.04,
+    "improvementPercent": 19.6
+  }
+]

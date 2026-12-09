@@ -1,0 +1,14 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto');
+const {APP_URL,isAppURL,trustedEvent}=require('../security.cjs');
+test('only the bundled game URL is accepted',()=>{assert.equal(isAppURL(APP_URL),true);assert.equal(isAppURL(APP_URL+'#garage'),true);for(const url of ['https://example.com','file:///C:/Windows/system.ini','pawshift://other/index.html','pawshift://game/../secret','pawshift://game/%2e%2e/secret','pawshift://user@game/index.html','pawshift://game:80/index.html',APP_URL+'?remote=https://example.com'])assert.equal(isAppURL(url),false,url);});
+test('IPC accepts only the top-level game frame in this window',()=>{const frame={url:APP_URL},contents={mainFrame:frame},window={isDestroyed:()=>false,webContents:contents},event={sender:contents,senderFrame:frame};assert.equal(trustedEvent(event,window),true);assert.equal(trustedEvent({...event,sender:{}},window),false);assert.equal(trustedEvent({...event,senderFrame:{url:APP_URL}},window),false);assert.equal(trustedEvent(event,null),false);frame.url='https://example.com';assert.equal(trustedEvent(event,window),false);});
+test('preload exposes specific progress methods and strips IPC event objects',async()=>{
+  let exposed,importListener;const calls=[];
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../preload.cjs'),'utf8'),{process:{platform:'win32'},require:name=>{assert.equal(name,'electron');return {contextBridge:{exposeInMainWorld(name,api){assert.equal(name,'PawDesktop');exposed=api;}},ipcRenderer:{invoke(channel,...args){calls.push([channel,...args]);return Promise.resolve({ok:true});},on(channel,listener){assert.equal(channel,'paw:progress-imported');importListener=listener;},removeListener(){importListener=null;}}};}});
+  assert.deepEqual(Object.keys(exposed).sort(),['platform','loadProgress','saveProgress','exportProgress','importProgress','onProgressImported'].sort());await exposed.saveProgress({credits:1});assert.equal(calls[0][0],'paw:save-progress');let received;const unsubscribe=exposed.onProgressImported(data=>received=data);importListener({sender:'private'},{credits:42});assert.deepEqual(received,{credits:42});unsubscribe();assert.equal(importListener,null);
+});
+test('every desktop inline script is trusted by its exact CSP hash, with no external game resources',()=>{
+  const html=fs.readFileSync(path.join(__dirname,'../game.html'),'utf8'),scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];assert.equal(scripts.length,11);for(const [,script]of scripts)assert.ok(html.includes("'sha256-"+crypto.createHash('sha256').update(script).digest('base64')+"'"));
+  assert.ok(html.includes("connect-src 'none'"));assert.ok(!html.includes("script-src 'unsafe-inline'"));assert.ok(!/<script[^>]+src=|<link[^>]+href=/.test(html));
+});

@@ -1,0 +1,23 @@
+// Run: node build.cjs — produces the completely offline single-file edition.
+const fs=require('node:fs');
+const path=require('node:path');
+const root=__dirname;
+const read=name=>fs.readFileSync(path.join(root,name),'utf8');
+const escapeScript=script=>script.replace(/<\/script/gi,'<\\/script');
+const photoFiles=fs.readdirSync(path.join(root,'assets','cats')).filter(name=>/^cat-\d+\.jpg$/.test(name)).sort((a,b)=>Number(a.match(/\d+/)[0])-Number(b.match(/\d+/)[0]));
+const photos=photoFiles.map(name=>'data:image/jpeg;base64,'+fs.readFileSync(path.join(root,'assets','cats',name)).toString('base64'));
+const photoScript="'use strict';\n// Original JPG bytes, embedded for reliable file:// WebGL textures.\nwindow.PAW_PHOTOS="+JSON.stringify(photos)+';\n';
+fs.writeFileSync(path.join(root,'photo-data.js'),photoScript);
+let html=read('index.html');
+html=html.replace('<link rel="stylesheet" href="styles.css">',()=>'<style>\n'+read('styles.css')+'\n</style>');
+html=html.replace('<link rel="stylesheet" href="layout.css">',()=>'<style>\n'+read('layout.css')+'\n</style>');
+html=html.replace('<script src="vendor/three.min.js"></script>',()=>'<script>\n'+escapeScript(read('vendor/three.min.js'))+'\n</script>');
+html=html.replace('<script src="circuit-data.js"></script>',()=>'<script>\n'+escapeScript(read('circuit-data.js'))+'\n</script>');
+html=html.replace('<script src="photo-data.js"></script>',()=>'<script>\n'+escapeScript(photoScript)+'\n</script>');
+html=html.replace('<script src="data.js"></script>',()=>'<script>\n'+escapeScript(read('data.js'))+'\n</script>');
+for(const file of ['save-data.js','cat-models.js','vehicle-physics.js','rival-ai.js','race-timing.js','track-rails.js'])html=html.replace('<script src="'+file+'"></script>',()=>'<script>\n'+escapeScript(read(file))+'\n</script>');
+html=html.replace('<script src="game.js"></script>',()=>'<script>\n'+escapeScript(read('game.js'))+'\n</script>');
+html=html.replace('</head>',()=>'<meta name="description" content="PAW SHIFT: offline 3D cat racing. Eleven unique cats, five real circuit outlines, three languages.">\n<!-- Three.js license\n'+read('vendor/LICENSE-three.txt')+'\nCircuit geometry license\n'+read('assets/circuits/LICENSE.txt')+'\n-->\n</head>');
+const destination=path.resolve(root,'..','PAW-SHIFT.html');
+fs.writeFileSync(destination,html);
+console.log('Built '+destination+' ('+Math.round(Buffer.byteLength(html)/1024)+' KB)');

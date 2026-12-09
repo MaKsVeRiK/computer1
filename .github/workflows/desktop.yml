@@ -1,0 +1,67 @@
+name: Desktop builds
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'codex/desktop-*'
+permissions:
+  contents: read
+jobs:
+  package:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows-x64
+            os: windows-2022
+            arguments: --win --x64
+          - name: macOS-Apple-Silicon
+            os: macos-15
+            arguments: --mac --arm64
+          - name: macOS-Intel
+            os: macos-15-intel
+            arguments: --mac --x64
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      ELECTRON_CACHE: ${{ github.workspace }}/.build-cache/electron
+      electron_config_cache: ${{ github.workspace }}/.build-cache/electron
+      ELECTRON_BUILDER_CACHE: ${{ github.workspace }}/.build-cache/electron-builder
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install locked dependencies
+        run: npx --yes pnpm@11.25.0 install --frozen-lockfile
+      - name: Prepare the offline game
+        run: node desktop/prepare.cjs
+      - name: Check desktop save storage and permissions
+        run: npx --yes pnpm@11.25.0 test
+      - name: Check racing logic and desktop save integration
+        run: node desktop/verify-game.cjs
+      - name: Package the application
+        run: npx --yes pnpm@11.25.0 exec electron-builder --config desktop/electron-builder.cjs ${{ matrix.arguments }} --publish never
+      - name: Verify packaged sources and bundled resources
+        run: node desktop/verify-package.cjs
+      - name: Verify macOS application signature
+        if: runner.os == 'macOS'
+        run: |
+          for app in release/mac*/"PAW SHIFT.app"; do
+            codesign --verify --deep --strict --verbose=2 "$app"
+          done
+      - name: Save installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: PAW-SHIFT-${{ matrix.name }}
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            release/*.exe
+            release/*.dmg
+            release/*.zip
