@@ -1,0 +1,21 @@
+name: Attach PAW SHIFT macOS installers
+on:
+  push:
+    branches: [codex/share-mac-installers]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download verified macOS builds and attach DMGs to the existing release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: MaKsVeRiK/computer1
+        run: |
+          set -euo pipefail
+          for platform in Intel Apple-Silicon; do
+            gh run download 48422704431 -n "PAW-SHIFT-macOS-$platform" -D "$platform"
+          done
+          gh release upload v0.6.0-hotfix.1 Intel/PAW-SHIFT-0.6.0-mac-x64.dmg Apple-Silicon/PAW-SHIFT-0.6.0-mac-arm64.dmg
